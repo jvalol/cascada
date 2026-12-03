@@ -320,14 +320,16 @@ impl Game for Cascada {
             }
         }
 
-        camera.target = vec3(0.0, domino::TALL, 0.0);
-        camera.position = camera.target
+        let watching = vec3(0.0, domino::TALL, 0.0);
+
+        camera.position = watching
             + vec3(
                 self.camera_angle.sin() * self.camera_up.cos() * self.distance,
                 self.camera_up.sin() * self.distance,
                 self.camera_angle.cos() * self.camera_up.cos() * self.distance,
             );
-        self.ears = Some((camera.position, camera.target - camera.position));
+        camera.look_at(watching);
+        self.ears = Some((camera.position, camera.aim()));
 
         let ray = camera.ray_through(self.cursor);
         self.aimed = on_the_floor(&ray);
